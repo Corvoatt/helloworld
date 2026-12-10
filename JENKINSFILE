@@ -32,7 +32,7 @@ pipeline {
                 }
             }
             
-            stage('test') {
+            stage('Tests') {
                 steps {
                     bat '''
                         set FLASK_APP=app\\api.py
