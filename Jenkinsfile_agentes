@@ -9,11 +9,13 @@ pipeline{
             agent {label 'agente1'}
             steps{
                 git branch: 'master', url: 'https://github.com/Corvoatt/helloworld.git'
+                stash name: 'codigo-fuente', includes: '**/*'
             }
         }
         stage('unit'){
             agent {label 'agente2'}
                     steps{
+                            unstash 'codigo-fuente'
                             catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE'){
                             bat '''
                             python -m coverage run --branch --source=app -m pytest --junitxml=result-unit.xml test\\unit
