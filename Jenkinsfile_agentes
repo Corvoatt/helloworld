@@ -49,6 +49,7 @@ pipeline{
         stage('Security Test'){
                 agent {label 'agente1'}
             steps{
+                unstash 'datos'
                 bat 'python -m bandit -r app -f custom --msg-template "{abspath}:{line}:1: {test_id} [{severity}]: {msg}" --exit-zero > bandit.out'
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     recordIssues(
@@ -62,6 +63,7 @@ pipeline{
         stage('Performance'){
                 agent {label 'agente1'}
             steps{
+                unstash 'datos'
                 bat '''
                         if exist flask.jtl del /Q flask.jtl
                         start /B python -m flask --app app.api run
