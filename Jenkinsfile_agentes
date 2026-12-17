@@ -64,22 +64,21 @@ pipeline{
         }
         stage('Security Test'){
     agent { label 'agente1' }
-    steps{
-        unstash 'datos'
-        bat '''
-            whoami
-            hostname
-            echo %WORKSPACE%
-            python -m bandit -r app -f custom --msg-template "{abspath}:{line}:1: {test_id} [{severity}]: {msg}" --exit-zero > bandit.out
-        '''
-        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-            recordIssues(
-                tools: [bandit(id: 'bandit', name: 'Bandit', pattern: 'bandit.out')],
-                qualityGates: [[threshold: 2, type: 'TOTAL', unstable: true], [threshold: 4, type: 'TOTAL', unstable: false]]
-            )
+        steps{
+            unstash 'datos'
+                bat '''
+                    whoami
+                    hostname
+                    echo %WORKSPACE%
+                    python -m bandit -r app -f custom --msg-template "{abspath}:{line}:1: {test_id} [{severity}]: {msg}" --exit-zero > bandit.out
+                    '''
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    recordIssues(tools: [flake8(id: 'bandit', name: 'Bandit', pattern: 'bandit.out')],
+                    qualityGates: [[threshold: 2, type: 'TOTAL', unstable: true], [threshold: 4, type: 'TOTAL', unstable: false]]
+                    )
+                }
+             }
         }
-    }
-}
         stage('Performance'){
                 agent {label 'agente1'}
             steps{
@@ -120,8 +119,19 @@ pipeline{
     }
     post {
             always {
+                node('principal'){
+                    bat '''
+                    whoami
+                    hostname
+                    echo %WORKSPACE%
+                    '''
+                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                    unstash 'informes-unit'
+                    unstash 'informes-rest'
                     junit 'result-rest.xml'
                     junit 'result-unit.xml'
+                }
+                cleanws()
         }
     }
 }
