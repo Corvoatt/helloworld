@@ -63,10 +63,10 @@ pipeline{
             }
         }
         stage('Security Test'){
-    agent { label 'agente1' }
-        steps{
-            unstash 'datos'
-                bat '''
+            agent { label 'agente1' }
+                steps{
+                unstash 'datos'
+                    bat '''
                     whoami
                     hostname
                     echo %WORKSPACE%
