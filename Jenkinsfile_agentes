@@ -47,6 +47,7 @@ pipeline{
             }
         }
         stage('Security Test'){
+                agent {label 'agente1'}
             steps{
                 bat 'python -m bandit -r app -f custom --msg-template "{abspath}:{line}:1: {test_id} [{severity}]: {msg}" --exit-zero > bandit.out'
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
