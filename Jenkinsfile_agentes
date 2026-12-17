@@ -132,6 +132,7 @@ pipeline{
                     junit 'result-unit.xml'
                 }
                 cleanws()
+            }
         }
     }
 }
