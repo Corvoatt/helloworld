@@ -29,6 +29,7 @@ pipeline{
                             python -m coverage run --branch --source=app -m pytest --junitxml=result-unit.xml test\\unit
                             python -m coverage xml
                             '''
+                            stash name: 'informes-unit', includes: 'coverage.xml,result-unit.xml'
                         }
                     }
                 }
@@ -45,6 +46,7 @@ pipeline{
                             python -m pytest --junitxml=result-rest.xml test/rest
                             taskkill /F /IM python.exe /T > nul 2>&1 || exit /b 0
                             '''
+                            stash name: 'informes-rest', includes: 'result-rest.xml'
                     }
                 }
             }
@@ -131,7 +133,7 @@ pipeline{
                     junit 'result-rest.xml'
                     junit 'result-unit.xml'
                 }
-                cleanws()
+                cleanWs()
             }
         }
     }
