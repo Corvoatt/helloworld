@@ -74,7 +74,7 @@ pipeline{
                     '''
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     recordIssues(
-                    tools: [flake8(id: 'bandit', name: 'Bandit', pattern: 'bandit.out')],
+                    tools: [bandit(id: 'bandit', name: 'Bandit', pattern: 'bandit.out')],
                     qualityGates: [[threshold: 2, type: 'TOTAL', unstable: true], [threshold: 4, type: 'TOTAL', unstable: false]
                         ]
                     )
