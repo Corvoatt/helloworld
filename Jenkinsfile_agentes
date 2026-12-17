@@ -133,7 +133,7 @@ pipeline{
                     junit 'result-rest.xml'
                     junit 'result-unit.xml'
                 }
-                cleanWs()
+                cleanWs(notFailBuild: true, disableDeferredWipeout: true)
             }
         }
     }
