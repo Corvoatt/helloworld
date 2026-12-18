@@ -33,6 +33,7 @@ pipeline{
                         }
                     }
                 }
+stage('parallel'){
 parallel{
         stage('rest'){
                 agent {label 'agente1'}
@@ -83,6 +84,7 @@ parallel{
              }
         }
     }
+}
         stage('Performance'){
                 agent {label 'agente1'}
             steps{
