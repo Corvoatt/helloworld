@@ -109,6 +109,8 @@ parallel{
                     whoami
                     hostname
                     echo %WORKSPACE%
+                    python -m coverage run --branch --source=app -m pytest test\\unit
+                    python -m coverage xml --omit=app\\__init__.py,app\\api.py -o coverage.xml
                     '''
                 unstash 'datos'
                 recordCoverage(
