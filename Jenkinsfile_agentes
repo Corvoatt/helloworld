@@ -13,7 +13,7 @@ pipeline{
                     hostname
                     echo %WORKSPACE%
                     '''
-                git branch: 'master', url: 'https://github.com/Corvoatt/helloworld.git'
+                git branch: 'feature_fix_coverage', url: 'https://github.com/Corvoatt/helloworld.git'
                 stash name: 'datos', includes: '**/*'
             }
         }
